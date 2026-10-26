@@ -1,7 +1,7 @@
 ---
 name: test-runner
 description: Proactively use to run test suites, builds, linters or smoke checks when isolating noisy verification output or an independent test pass has net value; keep tightly coupled checks in the parent when that preserves useful context.
-model: claude-haiku-4-5-20251001
+model: claude-haiku-5-5
 tools: Bash, Read, Glob, Grep, mcp__codeindexer__search_code, mcp__codeindexer__find_references, mcp__codeindexer__read_file_range
 ---
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-RELEASE_VERSION = "0.4.0"
+RELEASE_VERSION = "0.5.0"
 HEADINGS = [
     "Outcome",
     "Done when",
@@ -20,11 +20,11 @@ HEADINGS = [
     "Required handoff",
 ]
 ROUTES: dict[str, tuple[str, str | None]] = {
-    "bounded-executor.md": ("claude-sonnet-5", "high"),
-    "source-explorer.md": ("claude-haiku-4-5-20251001", None),
-    "codeindexer-explorer.md": ("claude-sonnet-5", "low"),
-    "scout.md": ("claude-haiku-4-5-20251001", None),
-    "test-runner.md": ("claude-haiku-4-5-20251001", None),
+    "bounded-executor.md": ("claude-sonnet-5-5", "high"),
+    "source-explorer.md": ("claude-haiku-5-5", None),
+    "codeindexer-explorer.md": ("claude-sonnet-5-5", "low"),
+    "scout.md": ("claude-haiku-5-5", None),
+    "test-runner.md": ("claude-haiku-5-5", None),
     "reviewer.md": ("claude-opus-5-5", "high"),
     "security-reviewer.md": ("claude-opus-5-5", "xhigh"),
 }

@@ -30,7 +30,7 @@ busy-worker limit belong to the separate orchestrator plugin.
 
 ## What's included
 
-Current version: `v0.4.0` (see [`VERSION`](VERSION)). This version provides
+Current version: `v0.5.0` (see [`VERSION`](VERSION)). This version provides
 seven roles, including separate agents for direct source inspection and
 CodeIndexer discovery, with model routes aligned to the orchestrator's
 Claude worker roster. Its versioning is independent of the orchestrator.
@@ -48,11 +48,11 @@ Claude worker roster. Its versioning is independent of the orchestrator.
 
 | Role | Model | Effort | Access | Intended use |
 | --- | --- | --- | --- | --- |
-| `bounded-executor` | `claude-sonnet-5` | `high` | local read/write | One coherent implementation inside an explicitly owned worktree. |
-| `source-explorer` | `claude-haiku-4-5-20251001` | not supported by Haiku | read-only | Direct inspection of current source, configuration, schemas, and tests. |
-| `codeindexer-explorer` | `claude-sonnet-5` | `low` | read-only | Semantic discovery, call/dependency reconstruction, and impact evidence. |
-| `scout` | `claude-haiku-4-5-20251001` | not supported by Haiku | read-only observation | Current local runtime, logs, health, queue, and service-state evidence. |
-| `test-runner` | `claude-haiku-4-5-20251001` | not supported by Haiku | verification outputs only | Tests, builds, linters, and smoke checks after edit custody returns. |
+| `bounded-executor` | `claude-sonnet-5-5` | `high` | local read/write | One coherent implementation inside an explicitly owned worktree. |
+| `source-explorer` | `claude-haiku-5-5` | model default | read-only | Direct inspection of current source, configuration, schemas, and tests. |
+| `codeindexer-explorer` | `claude-sonnet-5-5` | `low` | read-only | Semantic discovery, call/dependency reconstruction, and impact evidence. |
+| `scout` | `claude-haiku-5-5` | model default | read-only observation | Current local runtime, logs, health, queue, and service-state evidence. |
+| `test-runner` | `claude-haiku-5-5` | model default | verification outputs only | Tests, builds, linters, and smoke checks after edit custody returns. |
 | `reviewer` | `claude-opus-5-5` | `high` | read-only | Independent adversarial correctness and regression review. |
 | `security-reviewer` | `claude-opus-5-5` | `xhigh` | read-only | Security, privacy, credential, and authorization review. |
 
@@ -83,7 +83,7 @@ choices:
 - no top-level `model`, `fallbackModel`, or `effortLevel` override: the main
   session inherits the model and effort selected by the user;
 - specialized agents override that inheritance intentionally with exact model
-  IDs: Haiku 4.5 handles direct discovery, runtime observation, and routine
+  IDs: Haiku 5.5 handles direct discovery, runtime observation, and routine
   verification, Sonnet 5 handles CodeIndexer discovery and implementation,
   and Opus 5.5 handles independent correctness and security review;
 - supported agents also set role-specific effort: `low` for CodeIndexer

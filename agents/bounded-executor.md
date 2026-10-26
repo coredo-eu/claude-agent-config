@@ -1,7 +1,7 @@
 ---
 name: bounded-executor
 description: Use for one coherent local implementation only when explicitly assigned isolated edit custody and the parent supplies observable done criteria, authority boundaries, authoritative context and non-goals. Do not select it merely to delegate routine work.
-model: claude-sonnet-5
+model: claude-sonnet-5-5
 effort: high
 tools: Bash, Read, Write, Edit, Glob, Grep, mcp__codeindexer__search_code, mcp__codeindexer__find_callers, mcp__codeindexer__find_callees, mcp__codeindexer__find_references, mcp__codeindexer__file_deps, mcp__codeindexer__read_chunk, mcp__codeindexer__read_file_range
 ---
