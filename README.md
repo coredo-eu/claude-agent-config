@@ -1,15 +1,43 @@
 # Claude agent configuration
 
-## Project family
+Shared working instructions, seven specialist agents, and example permissions
+for standalone Claude Code, so Claude delegates bounded work, verifies the
+results, and keeps one editor in charge of each worktree.
 
-- [codex-agent-config](https://github.com/coredo-eu/codex-agent-config) — Codex instructions and native specialist profiles.
-- [claude-agent-config](https://github.com/coredo-eu/claude-agent-config) — standalone Claude Code instructions and specialist agents.
-- [codex-claude-orchestrator](https://github.com/coredo-eu/codex-claude-orchestrator) — Codex plugin that delegates local tasks to Claude Code and returns results for Codex verification.
+[![validate](https://github.com/coredo-eu/claude-agent-config/actions/workflows/ci.yml/badge.svg)](https://github.com/coredo-eu/claude-agent-config/actions/workflows/ci.yml)
 
-Together, these projects form the **COREDO agent tools family**: two
-configuration packages and one installable Codex plugin. Use each on its own
-or combine them. The orchestrator requires Claude Code, but does not require
-`claude-agent-config`; it supplies its own worker instructions and roles.
+## Quick start
+
+Review the repository first; the copy commands replace matching files in
+`~/.claude`. Requirements and details are in [Installation](#installation).
+
+```bash
+git clone https://github.com/coredo-eu/claude-agent-config.git && cd claude-agent-config
+mkdir -p ~/.claude/agents ~/.claude/hooks
+install -m 0644 CLAUDE.md ~/.claude/CLAUDE.md
+install -m 0644 agents/*.md ~/.claude/agents/
+install -m 0755 hooks/codeindexer-session-facts.sh ~/.claude/hooks/
+```
+
+Then replace `__HOME__` in `settings.example.json` with your absolute home
+path, merge it into `~/.claude/settings.json` without overwriting unrelated
+settings, and start a new Claude Code session.
+
+## How it works
+
+```mermaid
+flowchart LR
+    task["Your task"] --> main["Main Claude session<br/>owns the goal and the verdict"]
+    main -->|"bounded assignment<br/>seven-field goal contract"| agents["Specialist agents<br/>explore, scout, implement,<br/>test, review"]
+    agents -->|"concise evidence"| main
+    main --> verify["Checks the actual artifacts<br/>before calling the work done"]
+```
+
+The main session decides when to delegate and when the task is complete.
+Specialists own only the bounded assignment they receive and return evidence;
+external actions remain decisions for the main session. Each worktree has one
+active edit-capable stream. The roles are listed under
+[Agent roles](#agent-roles); the full rules are in [`CLAUDE.md`](CLAUDE.md).
 
 ## What it does
 
@@ -22,7 +50,7 @@ The main Claude session manages the task and decides when it is complete.
 Specialists handle bounded assignments and return their results for review.
 They are used when they help, rather than as a required sequence of steps.
 External actions remain decisions for the main session. The full rules are in
-[`CLAUDE.md`](CLAUDE.md).
+[`CLAUDE.md`](CLAUDE.md), which is written in Russian.
 
 This package does not include credentials, conversations, or local runtime
 state. Codex-orchestrator controls such as PTY-worker admission and the
@@ -187,9 +215,24 @@ The hook smoke command should exit successfully and produce no output when no
 matching registry entry exists. The contract validator prints
 `claude-agent-config validation: PASS` on success.
 
+## Project family
+
+- [codex-agent-config](https://github.com/coredo-eu/codex-agent-config) — Codex instructions and native specialist profiles.
+- [claude-agent-config](https://github.com/coredo-eu/claude-agent-config) — standalone Claude Code instructions and specialist agents.
+- [codex-claude-orchestrator](https://github.com/coredo-eu/codex-claude-orchestrator) — Codex plugin that delegates local tasks to Claude Code and returns results for Codex verification.
+
+Together, these projects form the **COREDO agent tools family**: two
+configuration packages and one installable Codex plugin. Use each on its own
+or combine them. The orchestrator requires Claude Code, but does not require
+`claude-agent-config`; it supplies its own worker instructions and roles.
+
 ## Further reading
 
 - [`CLAUDE.md`](CLAUDE.md): the complete delegation, ownership, evidence, and
   tracking policy.
 - [codex-claude-orchestrator](https://github.com/coredo-eu/codex-claude-orchestrator): runs Claude workers under Codex and returns results for verification.
 - [codex-agent-config](https://github.com/coredo-eu/codex-agent-config): portable Codex instructions and native specialist profiles.
+
+## License
+
+[MIT](LICENSE).
