@@ -112,7 +112,7 @@ choices:
   session inherits the model and effort selected by the user;
 - specialized agents override that inheritance intentionally with exact model
   IDs: Haiku 5.5 handles direct discovery, runtime observation, and routine
-  verification, Sonnet 5 handles CodeIndexer discovery and implementation,
+  verification, Sonnet 5.5 handles CodeIndexer discovery and implementation,
   and Opus 5.5 handles independent correctness and security review;
 - supported agents also set role-specific effort: `low` for CodeIndexer
   discovery, `high` for bounded execution and correctness review, and
