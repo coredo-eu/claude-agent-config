@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in the instructions, agents, settings example, hook, or validation does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste credentials, tokens, private transcripts, or personal paths.
+        Report security problems privately, see SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: Contents of the VERSION file or the release tag.
+      placeholder: "0.5.0"
+    validations:
+      required: true
+  - type: input
+    id: claude-code
+    attributes:
+      label: Claude Code version
+      description: Output of `claude --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - CLAUDE.md
+        - Agent definition
+        - settings.example.json
+        - Session hook
+        - scripts/validate.py
+        - README or documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Commands or steps, with sensitive values removed.
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system
+      placeholder: macOS or Linux, version
